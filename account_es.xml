@@ -212,6 +212,7 @@ this repository contains the full copyright notices and license terms. -->
         </record>
         <record model="account.tax.template" id="account_es.iva_rep_alq_ex">
             <field name="report_type">01</field>
+            <field name="special_taxable_event_code">01</field>
         </record>
 
         <!-- Recargo Equivalencia Compras -->
@@ -289,7 +290,20 @@ this repository contains the full copyright notices and license terms. -->
             <field name="special_taxable_event_code">01</field>
         </record>
         <record model="account.tax.template" id="account_es.iva_rep_ex_form">
-            <field name="report_type">05</field>
+            <field name="report_type">01</field>
+            <field name="special_taxable_event_code">01</field>
+        </record>
+        <record model="account.tax.template" id="account_es.iva_rep_0_asis">
+            <field name="report_type">01</field>
+            <field name="special_taxable_event_code">01</field>
+        </record>
+        <record model="account.tax.template" id="account_es.iva_rep_0_ter_rus">
+            <field name="report_type">01</field>
+            <field name="special_taxable_event_code">01</field>
+        </record>
+        <record model="account.tax.template" id="account_es.iva_ex_art_20_1_sale">
+            <field name="report_type">01</field>
+            <field name="special_taxable_event_code">01</field>
         </record>
         <record model="account.tax.template" id="account_es.iva_ex_art_21_sale">
             <field name="report_type">01</field>

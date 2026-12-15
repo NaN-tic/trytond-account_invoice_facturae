@@ -865,9 +865,6 @@ class InvoiceLine(metaclass=PoolMeta):
 
     @property
     def receiver_contract_reference(self):
-        pool = Pool()
-        SaleLine = pool.get('sale.line')
-
         if self.invoice:
             inv = self.invoice
             if inv.receiver_contract_reference:
@@ -875,25 +872,19 @@ class InvoiceLine(metaclass=PoolMeta):
             elif (inv.invoice_address
                     and inv.invoice_address.receiver_contract_reference):
                 return inv.invoice_address.receiver_contract_reference
-        if (self.origin and isinstance(self.origin, SaleLine)
+        if (self.origin and self.origin.__name__ == 'sale.line'
                 and self.origin.sale.receiver_contract_reference):
             return self.origin.sale.receiver_contract_reference
 
     @property
     def receiver_transaction_reference(self):
-        pool = Pool()
-        SaleLine = pool.get('sale.line')
-
-        if (self.origin and isinstance(self.origin, SaleLine)
+        if (self.origin and self.origin.__name__ == 'sale.line'
                 and self.origin.sale.receiver_transaction_reference):
             return self.origin.sale.receiver_transaction_reference
 
     @property
     def file_reference(self):
-        pool = Pool()
-        SaleLine = pool.get('sale.line')
-
-        if (self.origin and isinstance(self.origin, SaleLine)
+        if (self.origin and self.origin.__name__ == 'sale.line'
                 and self.origin.sale.file_reference):
             return self.origin.sale.file_reference
 

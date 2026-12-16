@@ -62,6 +62,14 @@ msgctxt "field:account.invoice,invoice_facturae_sent:"
 msgid "Factura-e Sent"
 msgstr "Factura-e Enviada"
 
+msgctxt "field:account.invoice,invoicing_period_end:"
+msgid "Invoicing Period End"
+msgstr "Fin del período de facturación"
+
+msgctxt "field:account.invoice,invoicing_period_start:"
+msgid "Invoicing Period Start"
+msgstr "Inicio del período de facturación"
+
 msgctxt "field:account.invoice,paid_directly:"
 msgid "Has Payed directly"
 msgstr "Ha pagado directamente"

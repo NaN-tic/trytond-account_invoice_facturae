@@ -157,7 +157,12 @@
                 <IssueDate>{{ invoice.invoice_date.isoformat() }}</IssueDate>
                 {# OperationDate required only if is different to IssueDate, but we consider OperatinDate==invoice_date: not supported #}
                 {# PlaceOfIssue optional: not supported #}
-                {# InvoicingPeriod required only for Recapitulativas or temporary service: not supported #}
+                {% if invoice.invoicing_period_start and invoice.invoicing_period_end %}
+                <InvoicingPeriod>
+                    <StartDate>{{ invoice.invoicing_period_start.isoformat() }}</StartDate>
+                    <EndDate>{{ invoice.invoicing_period_end.isoformat() }}</EndDate>
+                </InvoicingPeriod>
+                {% endif %}
                 <InvoiceCurrencyCode>{{ invoice.currency.code.upper() }}</InvoiceCurrencyCode>
                 {% if invoice.currency != euro %}
                 <ExchangeRateDetails>

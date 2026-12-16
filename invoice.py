@@ -10,6 +10,7 @@ import xmlsig
 import hashlib
 import datetime
 import uuid
+from dateutil.relativedelta import relativedelta
 from decimal import Decimal, ROUND_DOWN
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from lxml import etree
@@ -241,6 +242,8 @@ class Invoice(metaclass=PoolMeta):
     receiver_contract_reference = fields.Char('Receiver Contract Reference',
         size=20, states={'readonly': (Eval('state') != 'draft'),},
         depends=['state'])
+    invoicing_period_start = fields.Date('Invoicing Period Start')
+    invoicing_period_end = fields.Date('Invoicing Period End')
     invoice_description = fields.Text('Invoice Description', size=2500,
         states={'readonly': (Eval('state') != 'draft'),}, depends=['state'])
     facturae_attachments = fields.One2Many(
@@ -252,6 +255,7 @@ class Invoice(metaclass=PoolMeta):
         cls._check_modify_exclude |= {'invoice_facturae',
             'invoice_facturae_sent', 'invoice_facturae_filetype',
             'file_reference', 'receiver_contract_reference',
+            'invoicing_period_start', 'invoicing_period_end',
             'invoice_description', 'facturae_attachments'}
         cls._buttons.update({
                 'generate_facturae_wizard': {
@@ -270,6 +274,8 @@ class Invoice(metaclass=PoolMeta):
         default.setdefault('invoice_facturae', None)
         default.setdefault('rectificative_reason_code', None)
         default.setdefault('invoice_facturae_sent', None)
+        default.setdefault('invoicing_period_start', None)
+        default.setdefault('invoicing_period_end', None)
         return super(Invoice, cls).copy(invoices, default=default)
 
     def get_credited_invoices(self, name):
@@ -345,6 +351,12 @@ class Invoice(metaclass=PoolMeta):
     @classmethod
     def post(cls, invoices):
         super(Invoice, cls).post(invoices)
+
+        for invoice in invoices:
+            date = invoice.invoice_date
+            invoice.invoicing_period_start = date.replace(day=1)
+            invoice.invoicing_period_end = date + relativedelta(day=31)
+        cls.save(invoices)
 
         for invoice in invoices:
             if (not invoice.invoice_address

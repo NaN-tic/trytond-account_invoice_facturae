@@ -212,6 +212,19 @@ class InvoiceAttachment(ModelSQL, ModelView):
                     result['attachment_base64'][record.id] = None
         return result
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.description:
+            parts.append(self.description)
+        if self.attachment_format:
+            field = type(self).attachment_format
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('description', *clause[1:])]
+
 
 class Invoice(metaclass=PoolMeta):
     __name__ = 'account.invoice'

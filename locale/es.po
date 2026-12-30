@@ -1196,3 +1196,23 @@ msgstr "Cancelar"
 msgctxt "wizard_button:account.invoice.generate_facturae,start,generate:"
 msgid "Generate"
 msgstr "Generar"
+
+msgctxt "model:account.configuration.facturae,string:"
+msgid "Account Configuration Facturae"
+msgstr "Configuración contable Factura-e"
+
+msgctxt "model:account.invoice.facturae.attachment,string:"
+msgid "Account Invoice Facturae Attachment"
+msgstr "Adjunto de factura"
+
+msgctxt "model:account.invoice.generate_facturae.start,string:"
+msgid "Account Invoice Generate Facturae Start"
+msgstr "Inicio de la generación del archivo Factura-e"
+
+msgctxt "model:ir.message,text:msg_invalid_dir3_code"
+msgid ""
+"Field \"%(field)s\" must contain only alphanumeric characters and no leading"
+" or trailing spaces."
+msgstr ""
+"El campo \"%(field)s\" solo puede contener caracteres alfanuméricos, sin "
+"espacios al principio ni al final."
